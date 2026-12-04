@@ -186,6 +186,12 @@ class ListenApp(ctk.CTk):
         self.bind_all("<Alt-Return>", self._on_finish_shortcut)
         self.bind("<Control-BackSpace>", self._on_improve_shortcut)
         self.bind("<Alt-BackSpace>", self._on_improve_shortcut)
+        # Ctrl-A in the transcription textbox selects all text (bind on the
+        # inner tkinter.Text widget since focus lands there, not the wrapper).
+        inner_tb = getattr(self.transcription_textbox, "_textbox", None)
+        if inner_tb is not None:
+            inner_tb.bind("<Control-a>", self._on_select_all)
+        self.transcription_textbox.bind("<Control-a>", self._on_select_all)
 
     def _initialize_model_wrapper(self):
         """Wrapper to catch any uncaught exceptions during model initialization"""
@@ -704,6 +710,11 @@ class ListenApp(ctk.CTk):
         self.finish_and_close()
         return "break"
 
+    def _on_select_all(self, event=None):
+        """Ctrl-A selects all text in the transcription textbox."""
+        self.transcription_textbox.tag_add("sel", "1.0", "end-1c")
+        return "break"
+
     def _zoom_in(self, event=None):
         self.font_size = min(MAX_FONT_SIZE, self.font_size + 1)
         self.apply_font_size()
@@ -839,6 +850,8 @@ def main(model_size, silence_threshold, cuda, debug):
                         Alt-Backspace also works.
         - Ctrl-Enter     Finish and close (same as Finish button).
                         Alt-Enter also works.
+        - Ctrl-A         Select all text in the transcription textbox
+                        (when the textbox has focus).
 
     Usage Examples:
 
