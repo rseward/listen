@@ -87,7 +87,7 @@ class TestTextImprover:
             with patch('listen_tools.text_improver.ollama_available', return_value=False):
                 improver = TextImprover("Test prompt")
 
-                assert improver.model == "gemini:gemini-2.0-flash-exp"
+                assert improver.model == "gemini:gemini-2.5-flash"
                 assert improver.prompt == "Test prompt"
 
     def test_init_with_ollama(self):
@@ -134,7 +134,7 @@ class TestTextImprover:
 
                         assert result == "Improved text"
                         mock_completion.assert_called_once_with(
-                            model="gemini:gemini-2.0-flash-exp",
+                            model="gemini:gemini-2.5-flash",
                             messages=[
                                 {"role": "system", "content": "Fix grammar"},
                                 {"role": "user", "content": "test text"}
@@ -159,7 +159,7 @@ class TestTextImprover:
 
                         assert result == "Better text"
                         mock_completion.assert_called_once_with(
-                            model="gemini:gemini-2.0-flash-exp",
+                            model="gemini:gemini-2.5-flash",
                             messages=[
                                 {"role": "system", "content": "Improve this"},
                                 {"role": "user", "content": "original text"}

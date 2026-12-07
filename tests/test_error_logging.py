@@ -30,7 +30,7 @@ print("=" * 70)
 print()
 
 # Import after setting environment
-from src.listen_tools.logger import setup_logger
+from listen_tools.logger import setup_logger
 
 logger = setup_logger('test_error_logging')
 

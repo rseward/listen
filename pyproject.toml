@@ -13,6 +13,7 @@ dependencies = [
     "any-llm-sdk[gemini,ollama,openai]",
     "click",
     "python-dotenv",
+    "pytest",
 ]
 
 [project.scripts]
