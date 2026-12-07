@@ -4,9 +4,12 @@
 	uv venv
 
 venv: .venv
-deps: install
+	echo "Using .venv"
 
-install:
+deps:	venv
+	uv pip install -r requirements.txt
+
+install:	deps
 	uv pip install -e .
 
 dev-install: install
